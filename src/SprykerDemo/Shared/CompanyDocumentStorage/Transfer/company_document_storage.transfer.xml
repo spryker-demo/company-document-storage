@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<transfers xmlns="spryker:transfer-01" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="spryker:transfer-01 http://static.spryker.com/transfer-01.xsd">
+
+    <transfer name="CompanyDocumentStorageData">
+        <property name="fileIds" type="int[]" singular="fileId"/>
+    </transfer>
+
+    <transfer name="CompanyDocumentStorage">
+        <property name="idCompanyDocumentStorage" type="int"/>
+        <property name="fkCompany" type="int"/>
+        <property name="data" type="CompanyDocumentStorageData"/>
+        <property name="locale" type="string"/>
+        <property name="key" type="string"/>
+    </transfer>
+
+    <transfer name="CompanyDocumentStorageCriteria">
+        <property name="companyId" type="int"/>
+        <property name="localeName" type="string"/>
+    </transfer>
+
+</transfers>

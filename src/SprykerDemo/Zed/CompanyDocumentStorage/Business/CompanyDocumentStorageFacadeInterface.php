@@ -1,0 +1,38 @@
+<?php
+
+/**
+ * Copyright © 2016-present Spryker Systems GmbH. All rights reserved.
+ * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
+ */
+
+namespace SprykerDemo\Zed\CompanyDocumentStorage\Business;
+
+interface CompanyDocumentStorageFacadeInterface
+{
+    /**
+     * Specification:
+     *  - Queries all glossary keys with the given $eventTransfer.
+     *  - Stores data as json encoded to storage table.
+     *  - Sends a copy of data to queue based on module config.
+     *
+     * @api
+     *
+     * @param array<\Generated\Shared\Transfer\EventEntityTransfer> $eventEntityTransfers
+     *
+     * @return void
+     */
+    public function publishByFileEvents(array $eventEntityTransfers): void;
+
+    /**
+     * Specification:
+     *  - Finds and deletes company document entities with the given $eventTransfer.
+     *  - Sends delete message to queue based on module config.
+     *
+     * @api
+     *
+     * @param array<\Generated\Shared\Transfer\EventEntityTransfer> $eventEntityTransfers
+     *
+     * @return void
+     */
+    public function unpublishByFileEvents(array $eventEntityTransfers): void;
+}
