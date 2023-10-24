@@ -11,7 +11,7 @@ interface CompanyDocumentStorageFacadeInterface
 {
     /**
      * Specification:
-     *  - Queries all glossary keys with the given $eventTransfer.
+     *  - Queries all company document keys with the given $eventTransfer.
      *  - Stores data as json encoded to storage table.
      *  - Sends a copy of data to queue based on module config.
      *
@@ -21,7 +21,7 @@ interface CompanyDocumentStorageFacadeInterface
      *
      * @return void
      */
-    public function publishByFileEvents(array $eventEntityTransfers): void;
+    public function writeCompanyDocumentsByFileEvents(array $eventEntityTransfers): void;
 
     /**
      * Specification:
@@ -34,5 +34,5 @@ interface CompanyDocumentStorageFacadeInterface
      *
      * @return void
      */
-    public function unpublishByFileEvents(array $eventEntityTransfers): void;
+    public function deleteCompanyDocumentsByFileEvents(array $eventEntityTransfers): void;
 }

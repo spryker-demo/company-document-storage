@@ -28,7 +28,7 @@ class CompanyDocumentWritePublisherPlugin extends AbstractPlugin implements Publ
      */
     public function handleBulk(array $eventEntityTransfers, $eventName)
     {
-        $this->getFacade()->publishByFileEvents($eventEntityTransfers);
+        $this->getFacade()->writeCompanyDocumentsByFileEvents($eventEntityTransfers);
     }
 
     /**

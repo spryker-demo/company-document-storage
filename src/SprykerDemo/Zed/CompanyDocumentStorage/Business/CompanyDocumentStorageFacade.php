@@ -23,11 +23,11 @@ class CompanyDocumentStorageFacade extends AbstractFacade implements CompanyDocu
      *
      * @return void
      */
-    public function publishByFileEvents(array $eventEntityTransfers): void
+    public function writeCompanyDocumentsByFileEvents(array $eventEntityTransfers): void
     {
         $this->getFactory()
             ->createCompanyDocumentStorageWriter()
-            ->publish($eventEntityTransfers);
+            ->writeCompanyDocumentsByFileEvents($eventEntityTransfers);
     }
 
     /**
@@ -39,10 +39,10 @@ class CompanyDocumentStorageFacade extends AbstractFacade implements CompanyDocu
      *
      * @return void
      */
-    public function unpublishByFileEvents(array $eventEntityTransfers): void
+    public function deleteCompanyDocumentsByFileEvents(array $eventEntityTransfers): void
     {
         $this->getFactory()
             ->createCompanyDocumentStorageDeleter()
-            ->unpublish($eventEntityTransfers);
+            ->deleteCompanyDocumentsByFileEvents($eventEntityTransfers);
     }
 }

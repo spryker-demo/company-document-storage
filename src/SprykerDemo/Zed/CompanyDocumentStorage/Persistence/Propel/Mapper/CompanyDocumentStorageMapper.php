@@ -39,8 +39,8 @@ class CompanyDocumentStorageMapper
         SpyCompanyDocumentStorage $spyCompanyDocumentStorageEntity
     ): SpyCompanyDocumentStorage {
         $spyCompanyDocumentStorageEntity->fromArray($companyDocumentStorageTransfer->toArray());
-        $transferData = $companyDocumentStorageTransfer->getData();
-        $data = $transferData !== null ? $transferData->toArray() : [];
+        $companyDocumentStorageDataTransfer = $companyDocumentStorageTransfer->getData();
+        $data = $companyDocumentStorageDataTransfer !== null ? $companyDocumentStorageDataTransfer->toArray() : [];
         $spyCompanyDocumentStorageEntity->setData($data);
 
         return $spyCompanyDocumentStorageEntity;

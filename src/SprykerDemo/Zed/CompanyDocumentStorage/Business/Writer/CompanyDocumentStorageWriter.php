@@ -77,10 +77,10 @@ class CompanyDocumentStorageWriter implements CompanyDocumentStorageWriterInterf
      *
      * @return bool
      */
-    public function publish(array $eventEntityTransfers): bool
+    public function writeCompanyDocumentsByFileEvents(array $eventEntityTransfers): bool
     {
         $companyDocumentIds = $this->eventBehaviorFacade->getEventTransferIds($eventEntityTransfers);
-        $companyDocumentIdsGroupedByCompanyId = $this->groupCompanyDocumentIdsByCompanyId($companyDocumentIds);
+        $companyDocumentIdsGroupedByCompanyId = $this->getCompanyDocumentIdsGroupedByCompanyId($companyDocumentIds);
         $companyDocumentStorageTransfers = $this->getCompanyDocumentStorages($companyDocumentIdsGroupedByCompanyId);
 
         return $this->getTransactionHandler()->handleTransaction(function () use ($companyDocumentIdsGroupedByCompanyId, $companyDocumentStorageTransfers) {
@@ -93,15 +93,15 @@ class CompanyDocumentStorageWriter implements CompanyDocumentStorageWriterInterf
      *
      * @return array<int, array<int>>
      */
-    protected function groupCompanyDocumentIdsByCompanyId(array $companyDocumentIds): array
+    protected function getCompanyDocumentIdsGroupedByCompanyId(array $companyDocumentIds): array
     {
         $companyDocumentIdsGroupedByCompanyId = [];
-        $companyDocumentsCollectionTransfer = $this->companyDocumentFacade->findCompanyDocumentsByIds($companyDocumentIds);
+        $companyDocumentsCollectionTransfer = $this->companyDocumentFacade->getCompanyDocumentsCollectionByCompanyDocumentIds($companyDocumentIds);
 
         foreach ($companyDocumentsCollectionTransfer->getDocuments() as $companyDocumentTransfer) {
             $companyDocumentIds = $companyDocumentIdsGroupedByCompanyId[$companyDocumentTransfer->getIdCompanyOrFail()] ?? [];
             $companyDocumentIds[] = $companyDocumentTransfer->getIdFileOrFail();
-            $companyDocumentIdsGroupedByCompanyId[$companyDocumentTransfer->getIdCompanyOrFail()] = array_values(array_unique($companyDocumentIds));
+            $companyDocumentIdsGroupedByCompanyId[$companyDocumentTransfer->getIdCompanyOrFail()] = $companyDocumentIds;
         }
 
         return $companyDocumentIdsGroupedByCompanyId;

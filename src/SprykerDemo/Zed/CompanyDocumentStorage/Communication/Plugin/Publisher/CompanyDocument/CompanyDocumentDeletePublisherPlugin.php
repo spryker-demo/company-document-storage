@@ -28,7 +28,7 @@ class CompanyDocumentDeletePublisherPlugin extends AbstractPlugin implements Pub
      */
     public function handleBulk(array $eventEntityTransfers, $eventName)
     {
-        $this->getFacade()->unpublishByFileEvents($eventEntityTransfers);
+        $this->getFacade()->deleteCompanyDocumentsByFileEvents($eventEntityTransfers);
     }
 
     /**

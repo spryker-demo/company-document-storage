@@ -14,5 +14,5 @@ interface CompanyDocumentStorageDeleterInterface
      *
      * @return bool
      */
-    public function unpublish(array $eventEntityTransfers): bool;
+    public function deleteCompanyDocumentsByFileEvents(array $eventEntityTransfers): bool;
 }

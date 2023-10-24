@@ -14,5 +14,5 @@ interface CompanyDocumentStorageWriterInterface
      *
      * @return bool
      */
-    public function publish(array $eventEntityTransfers): bool;
+    public function writeCompanyDocumentsByFileEvents(array $eventEntityTransfers): bool;
 }

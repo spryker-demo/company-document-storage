@@ -58,7 +58,7 @@ class CompanyDocumentStorageDeleter implements CompanyDocumentStorageDeleterInte
      *
      * @return bool
      */
-    public function unpublish(array $eventEntityTransfers): bool
+    public function deleteCompanyDocumentsByFileEvents(array $eventEntityTransfers): bool
     {
         $fileIdsToUnpublish = $this->eventBehaviorFacade->getEventTransferIds($eventEntityTransfers);
         $directoryIds = $this->eventBehaviorFacade->getEventTransferForeignKeys($eventEntityTransfers, static::COL_FK_FILE_DIRECTORY_KEY);

@@ -17,7 +17,8 @@ interface CompanyDocumentStorageClientInterface
 {
     /**
      * Specification:
-     *  - Finds company documents data in the key-value storage by company id and locale name.
+     * - Finds company documents data in the key-value storage by CompanyDocumentStorageCriteriaTransfer.
+     * - Returns CompanyDocumentsCollectionTransfer filled with results.
      *
      * @api
      *

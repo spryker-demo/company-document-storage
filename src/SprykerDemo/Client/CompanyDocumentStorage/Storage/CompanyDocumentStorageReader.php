@@ -16,23 +16,16 @@ use Generated\Shared\Transfer\SynchronizationDataTransfer;
 use Spryker\Client\Storage\StorageClientInterface;
 use Spryker\Service\Synchronization\SynchronizationServiceInterface;
 use Spryker\Service\UtilEncoding\UtilEncodingServiceInterface;
+use SprykerDemo\Shared\CompanyDocumentStorage\CompanyDocumentStorageConfig;
 
 class CompanyDocumentStorageReader implements CompanyDocumentStorageReaderInterface
 {
     /**
+     * @uses {@link \Spryker\Shared\FileManagerStorage\FileManagerStorageConfig::FILE_RESOURCE_NAME}
+     *
      * @var string
      */
     protected const FILE_RESOURCE_NAME = 'file';
-
-    /**
-     * @var string
-     */
-    protected const COMPANY_DOCUMENT_RESOURCE_NAME = 'company_document';
-
-    /**
-     * @var string
-     */
-    protected const FILE_IDS_KEY = 'file_ids';
 
     /**
      * @var \Spryker\Client\Storage\StorageClientInterface
@@ -101,7 +94,7 @@ class CompanyDocumentStorageReader implements CompanyDocumentStorageReaderInterf
         $companyDocumentStorageKey = $this->generateKey(
             (string)$companyDocumentStorageCriteriaTransfer->getCompanyId(),
             $companyDocumentStorageCriteriaTransfer->getLocaleNameOrFail(),
-            static::COMPANY_DOCUMENT_RESOURCE_NAME,
+            CompanyDocumentStorageConfig::COMPANY_DOCUMENT_RESOURCE_NAME,
         );
         $companyDocumentStorageResult = $this->storageClient->get($companyDocumentStorageKey);
 
@@ -113,6 +106,8 @@ class CompanyDocumentStorageReader implements CompanyDocumentStorageReaderInterf
     }
 
     /**
+     * TODO: evaluate the need to move this method to FileStorage module.
+     *
      * @param array<int> $fileIds
      * @param string $localeName
      *
@@ -121,13 +116,7 @@ class CompanyDocumentStorageReader implements CompanyDocumentStorageReaderInterf
     protected function getFileStorageDataTransfers(array $fileIds, string $localeName): array
     {
         $fileStorageDataTransfers = [];
-        $fileStorageKeys = array_map(function (int $fileId) use ($localeName) {
-            return $this->generateKey(
-                (string)$fileId,
-                $localeName,
-                static::FILE_RESOURCE_NAME,
-            );
-        }, $fileIds);
+        $fileStorageKeys = $this->getFileStorageKeys($fileIds, $localeName);
         $fileStorageResults = $this->storageClient->getMulti($fileStorageKeys);
 
         foreach ($fileStorageResults as $fileStorageResult) {
@@ -139,6 +128,27 @@ class CompanyDocumentStorageReader implements CompanyDocumentStorageReaderInterf
         }
 
         return $fileStorageDataTransfers;
+    }
+
+    /**
+     * @param array<int> $fileIds
+     * @param string $localeName
+     *
+     * @return array<string>
+     */
+    protected function getFileStorageKeys(array $fileIds, string $localeName): array
+    {
+        $fileStorageKeys = [];
+
+        foreach ($fileIds as $fileId) {
+            $fileStorageKeys[] = $this->generateKey(
+                (string)$fileId,
+                $localeName,
+                static::FILE_RESOURCE_NAME,
+            );
+        }
+
+        return $fileStorageKeys;
     }
 
     /**
