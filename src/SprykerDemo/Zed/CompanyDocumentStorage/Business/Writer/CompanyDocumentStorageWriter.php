@@ -99,9 +99,7 @@ class CompanyDocumentStorageWriter implements CompanyDocumentStorageWriterInterf
         $companyDocumentsCollectionTransfer = $this->companyDocumentFacade->getCompanyDocumentsCollectionByCompanyDocumentIds($companyDocumentIds);
 
         foreach ($companyDocumentsCollectionTransfer->getDocuments() as $companyDocumentTransfer) {
-            $companyDocumentIds = $companyDocumentIdsGroupedByCompanyId[$companyDocumentTransfer->getIdCompanyOrFail()] ?? [];
-            $companyDocumentIds[] = $companyDocumentTransfer->getIdFileOrFail();
-            $companyDocumentIdsGroupedByCompanyId[$companyDocumentTransfer->getIdCompanyOrFail()] = $companyDocumentIds;
+            $companyDocumentIdsGroupedByCompanyId[$companyDocumentTransfer->getIdCompanyOrFail()][] = $companyDocumentTransfer->getIdFileOrFail();
         }
 
         return $companyDocumentIdsGroupedByCompanyId;
