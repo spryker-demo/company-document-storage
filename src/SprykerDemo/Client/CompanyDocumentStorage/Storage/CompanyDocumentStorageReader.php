@@ -123,7 +123,7 @@ class CompanyDocumentStorageReader implements CompanyDocumentStorageReaderInterf
             /** @var array<string, \Generated\Shared\Transfer\FileStorageDataTransfer> $decodedFileStorageResult */
             $decodedFileStorageResult = $this->utilEncodingService->decodeJson($fileStorageResult, true);
             if (!$decodedFileStorageResult) {
-                return $fileStorageDataTransfers;
+                continue;
             }
 
             $fileStorageDataTransfer = new FileStorageDataTransfer();
