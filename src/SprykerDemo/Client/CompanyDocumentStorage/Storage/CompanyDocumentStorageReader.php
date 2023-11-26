@@ -16,6 +16,7 @@ use Generated\Shared\Transfer\SynchronizationDataTransfer;
 use Spryker\Client\Storage\StorageClientInterface;
 use Spryker\Service\Synchronization\SynchronizationServiceInterface;
 use Spryker\Service\UtilEncoding\UtilEncodingServiceInterface;
+use SprykerDemo\Service\UrlBuilder\UrlBuilderServiceInterface;
 use SprykerDemo\Shared\CompanyDocumentStorage\CompanyDocumentStorageConfig;
 
 class CompanyDocumentStorageReader implements CompanyDocumentStorageReaderInterface
@@ -26,6 +27,11 @@ class CompanyDocumentStorageReader implements CompanyDocumentStorageReaderInterf
      * @var string
      */
     protected const FILE_RESOURCE_NAME = 'file';
+
+    /**
+     * @var string
+     */
+    protected const FILE_STORAGE_NAME = 'file-manager';
 
     /**
      * @var \Spryker\Client\Storage\StorageClientInterface
@@ -43,18 +49,26 @@ class CompanyDocumentStorageReader implements CompanyDocumentStorageReaderInterf
     protected UtilEncodingServiceInterface $utilEncodingService;
 
     /**
+     * @var \SprykerDemo\Service\UrlBuilder\UrlBuilderServiceInterface
+     */
+    protected UrlBuilderServiceInterface $urlBuilderService;
+
+    /**
      * @param \Spryker\Client\Storage\StorageClientInterface $storageClient
      * @param \Spryker\Service\Synchronization\SynchronizationServiceInterface $synchronizationService
      * @param \Spryker\Service\UtilEncoding\UtilEncodingServiceInterface $utilEncodingService
+     * @param \SprykerDemo\Service\UrlBuilder\UrlBuilderServiceInterface $urlBuilderService
      */
     public function __construct(
         StorageClientInterface $storageClient,
         SynchronizationServiceInterface $synchronizationService,
-        UtilEncodingServiceInterface $utilEncodingService
+        UtilEncodingServiceInterface $utilEncodingService,
+        UrlBuilderServiceInterface $urlBuilderService
     ) {
         $this->storageClient = $storageClient;
         $this->synchronizationService = $synchronizationService;
         $this->utilEncodingService = $utilEncodingService;
+        $this->urlBuilderService = $urlBuilderService;
     }
 
     /**
@@ -166,6 +180,7 @@ class CompanyDocumentStorageReader implements CompanyDocumentStorageReaderInterf
             $companyDocumentTransfer->setIdFile($fileStorageDataTransfer->getFkFile());
             $companyDocumentTransfer->setFileName($fileStorageDataTransfer->getFileName());
             $companyDocumentTransfer->setCreatedAt($fileStorageDataTransfer->getCreatedAt());
+            $companyDocumentTransfer->setPublicUrl($this->getFilePublicUrl($fileStorageDataTransfer));
 
             $companyDocumentsCollectionTransfer->addDocument($companyDocumentTransfer);
         }
@@ -189,5 +204,15 @@ class CompanyDocumentStorageReader implements CompanyDocumentStorageReaderInterf
         return $this->synchronizationService
             ->getStorageKeyBuilder($resourceName)
             ->generateKey($synchronizationDataTransfer);
+    }
+
+    /**
+     * @param \Generated\Shared\Transfer\FileStorageDataTransfer $fileStorageDataTransfer
+     *
+     * @return string
+     */
+    protected function getFilePublicUrl(FileStorageDataTransfer $fileStorageDataTransfer): string
+    {
+        return $this->urlBuilderService->buildFileUrl($fileStorageDataTransfer->getStorageFileNameOrFail(), static::FILE_STORAGE_NAME);
     }
 }

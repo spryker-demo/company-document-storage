@@ -13,6 +13,7 @@ use Spryker\Service\Synchronization\SynchronizationServiceInterface;
 use Spryker\Service\UtilEncoding\UtilEncodingServiceInterface;
 use SprykerDemo\Client\CompanyDocumentStorage\Storage\CompanyDocumentStorageReader;
 use SprykerDemo\Client\CompanyDocumentStorage\Storage\CompanyDocumentStorageReaderInterface;
+use SprykerDemo\Service\UrlBuilder\UrlBuilderServiceInterface;
 
 class CompanyDocumentStorageFactory extends AbstractFactory
 {
@@ -25,6 +26,7 @@ class CompanyDocumentStorageFactory extends AbstractFactory
             $this->getStorageClient(),
             $this->getSynchronizationService(),
             $this->getUtilEncodingService(),
+            $this->getUrlBuilderService(),
         );
     }
 
@@ -50,5 +52,13 @@ class CompanyDocumentStorageFactory extends AbstractFactory
     public function getUtilEncodingService(): UtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(CompanyDocumentStorageDependencyProvider::SERVICE_UTIL_ENCODING);
+    }
+
+    /**
+     * @return \SprykerDemo\Service\UrlBuilder\UrlBuilderServiceInterface
+     */
+    public function getUrlBuilderService(): UrlBuilderServiceInterface
+    {
+        return $this->getProvidedDependency(CompanyDocumentStorageDependencyProvider::SERVICE_URL_BUILDER);
     }
 }

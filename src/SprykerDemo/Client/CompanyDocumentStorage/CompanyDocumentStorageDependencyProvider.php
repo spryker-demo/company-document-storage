@@ -28,6 +28,11 @@ class CompanyDocumentStorageDependencyProvider extends AbstractDependencyProvide
     public const SERVICE_UTIL_ENCODING = 'SERVICE_UTIL_ENCODING';
 
     /**
+     * @var string
+     */
+    public const SERVICE_URL_BUILDER = 'SERVICE_URL_BUILDER';
+
+    /**
      * @param \Spryker\Client\Kernel\Container $container
      *
      * @return \Spryker\Client\Kernel\Container
@@ -37,6 +42,7 @@ class CompanyDocumentStorageDependencyProvider extends AbstractDependencyProvide
         $container = $this->addStorageClient($container);
         $container = $this->addSynchronizationService($container);
         $container = $this->addUtilEncodingService($container);
+        $container = $this->addUrlBuilderService($container);
 
         return $container;
     }
@@ -78,6 +84,20 @@ class CompanyDocumentStorageDependencyProvider extends AbstractDependencyProvide
     {
         $container->set(static::SERVICE_UTIL_ENCODING, function (Container $container) {
             return $container->getLocator()->utilEncoding()->service();
+        });
+
+        return $container;
+    }
+
+    /**
+     * @param \Spryker\Client\Kernel\Container $container
+     *
+     * @return \Spryker\Client\Kernel\Container
+     */
+    protected function addUrlBuilderService(Container $container): Container
+    {
+        $container->set(static::SERVICE_URL_BUILDER, function (Container $container) {
+            return $container->getLocator()->urlBuilder()->service();
         });
 
         return $container;

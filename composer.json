@@ -6,6 +6,7 @@
     "require": {
         "php": ">=8.0",
         "spryker-demo/company-document": "^1.0.0",
+        "spryker-demo/url-builder": "^1.0.0",
         "spryker/company": "^1.5.0",
         "spryker/event-behavior": "^1.24.1",
         "spryker/kernel": "^3.70.0",
