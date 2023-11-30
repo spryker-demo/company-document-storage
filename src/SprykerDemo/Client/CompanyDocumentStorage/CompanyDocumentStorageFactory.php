@@ -11,10 +11,15 @@ use Spryker\Client\Kernel\AbstractFactory;
 use Spryker\Client\Storage\StorageClientInterface;
 use Spryker\Service\Synchronization\SynchronizationServiceInterface;
 use Spryker\Service\UtilEncoding\UtilEncodingServiceInterface;
+use SprykerDemo\Client\CompanyDocumentStorage\Builder\UrlBuilder;
+use SprykerDemo\Client\CompanyDocumentStorage\Builder\UrlBuilderInterface;
 use SprykerDemo\Client\CompanyDocumentStorage\Storage\CompanyDocumentStorageReader;
 use SprykerDemo\Client\CompanyDocumentStorage\Storage\CompanyDocumentStorageReaderInterface;
 use SprykerDemo\Service\UrlBuilder\UrlBuilderServiceInterface;
 
+/**
+ * @method \SprykerDemo\Client\CompanyDocumentStorage\CompanyDocumentStorageConfig getConfig()
+ */
 class CompanyDocumentStorageFactory extends AbstractFactory
 {
     /**
@@ -26,7 +31,18 @@ class CompanyDocumentStorageFactory extends AbstractFactory
             $this->getStorageClient(),
             $this->getSynchronizationService(),
             $this->getUtilEncodingService(),
+            $this->createUrlBuilder(),
+        );
+    }
+
+    /**
+     * @return \SprykerDemo\Client\CompanyDocumentStorage\Builder\UrlBuilderInterface
+     */
+    public function createUrlBuilder(): UrlBuilderInterface
+    {
+        return new UrlBuilder(
             $this->getUrlBuilderService(),
+            $this->getConfig(),
         );
     }
 
