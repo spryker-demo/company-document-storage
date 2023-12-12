@@ -131,6 +131,10 @@ class CompanyDocumentStorageReader implements CompanyDocumentStorageReaderInterf
         foreach ($fileStorageResults as $fileStorageResult) {
             /** @var array<string, \Generated\Shared\Transfer\FileStorageDataTransfer> $decodedFileStorageResult */
             $decodedFileStorageResult = $this->utilEncodingService->decodeJson($fileStorageResult, true);
+            if (!$decodedFileStorageResult) {
+                continue;
+            }
+
             $fileStorageDataTransfer = new FileStorageDataTransfer();
             $fileStorageDataTransfer->fromArray($decodedFileStorageResult, true);
             $fileStorageDataTransfers[] = $fileStorageDataTransfer;
