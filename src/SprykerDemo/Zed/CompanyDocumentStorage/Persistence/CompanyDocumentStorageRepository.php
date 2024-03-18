@@ -67,7 +67,10 @@ class CompanyDocumentStorageRepository extends AbstractRepository implements Com
                 $storageCompositeKey,
             );
 
-        $companyDocumentStorageEntities = $query->find()->toKeyIndex($storageCompositeKey);
+        /** @var \Propel\Runtime\Collection\ObjectCollection $companyDocumentStorageEntityCollection */
+        $companyDocumentStorageEntityCollection = $query->find();
+
+        $companyDocumentStorageEntities = $companyDocumentStorageEntityCollection->toKeyIndex($storageCompositeKey);
 
         foreach ($companyDocumentStorageEntities as $compositeKey => $companyDocumentStorageEntity) {
             $companyDocumentStorageTransfers[$compositeKey] = $mapper->mapCompanyDocumentStorageEntityToTransfer(
