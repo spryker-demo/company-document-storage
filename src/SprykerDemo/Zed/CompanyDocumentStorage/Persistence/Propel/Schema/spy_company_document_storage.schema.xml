@@ -16,6 +16,7 @@
             <parameter name="locale" required="true"/>
             <parameter name="queue_group" value="sync.storage.company_document"/>
             <parameter name="key_suffix_column" value="fk_company"/>
+            <parameter name="queue_pool" value="synchronizationPool" />
         </behavior>
     </table>
 </database>

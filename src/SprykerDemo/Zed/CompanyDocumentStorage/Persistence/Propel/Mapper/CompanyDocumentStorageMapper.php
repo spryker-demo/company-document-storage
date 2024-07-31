@@ -7,8 +7,10 @@
 
 namespace SprykerDemo\Zed\CompanyDocumentStorage\Persistence\Propel\Mapper;
 
+use Generated\Shared\Transfer\CompanyDocumentStorageCollectionTransfer;
 use Generated\Shared\Transfer\CompanyDocumentStorageTransfer;
 use Orm\Zed\CompanyDocumentStorage\Persistence\SpyCompanyDocumentStorage;
+use Propel\Runtime\Collection\Collection;
 
 class CompanyDocumentStorageMapper
 {
@@ -44,5 +46,29 @@ class CompanyDocumentStorageMapper
         $spyCompanyDocumentStorageEntity->setData($data);
 
         return $spyCompanyDocumentStorageEntity;
+    }
+
+    /**
+     * @param \Propel\Runtime\Collection\Collection<\Orm\Zed\CompanyDocumentStorage\Persistence\SpyCompanyDocumentStorage> $companyDocumentStorageEntities
+     * @param \Generated\Shared\Transfer\CompanyDocumentStorageCollectionTransfer $companyDocumentStorageCollectionTransfer
+     *
+     * @return \Generated\Shared\Transfer\CompanyDocumentStorageCollectionTransfer
+     */
+    public function mapCompanyDocumentStorageEntitiesToCompanyDocumentStorageCollection(
+        Collection $companyDocumentStorageEntities,
+        CompanyDocumentStorageCollectionTransfer $companyDocumentStorageCollectionTransfer
+    ): CompanyDocumentStorageCollectionTransfer {
+        foreach ($companyDocumentStorageEntities as $companyDocumentStorageEntity) {
+            $companyDocumentStorageTransfer = $this->mapCompanyDocumentStorageEntityToTransfer(
+                $companyDocumentStorageEntity,
+                new CompanyDocumentStorageTransfer(),
+            );
+
+            $companyDocumentStorageCollectionTransfer->addCompanyDocumentStorage(
+                $companyDocumentStorageTransfer,
+            );
+        }
+
+        return $companyDocumentStorageCollectionTransfer;
     }
 }

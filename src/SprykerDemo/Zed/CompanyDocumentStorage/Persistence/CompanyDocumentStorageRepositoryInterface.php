@@ -7,6 +7,9 @@
 
 namespace SprykerDemo\Zed\CompanyDocumentStorage\Persistence;
 
+use Generated\Shared\Transfer\CompanyDocumentStorageCollectionTransfer;
+use Generated\Shared\Transfer\CompanyDocumentStorageCriteriaTransfer;
+
 interface CompanyDocumentStorageRepositoryInterface
 {
     /**
@@ -22,4 +25,13 @@ interface CompanyDocumentStorageRepositoryInterface
      * @return array<\Generated\Shared\Transfer\CompanyDocumentStorageTransfer>
      */
     public function findCompanyDocumentStoragesByCompanyIds(array $companyIds): array;
+
+    /**
+     * @param \Generated\Shared\Transfer\CompanyDocumentStorageCriteriaTransfer $companyDocumentStorageCriteriaTransfer
+     *
+     * @return \Generated\Shared\Transfer\CompanyDocumentStorageCollectionTransfer
+     */
+    public function getCompanyDocumentStorageCollection(
+        CompanyDocumentStorageCriteriaTransfer $companyDocumentStorageCriteriaTransfer
+    ): CompanyDocumentStorageCollectionTransfer;
 }

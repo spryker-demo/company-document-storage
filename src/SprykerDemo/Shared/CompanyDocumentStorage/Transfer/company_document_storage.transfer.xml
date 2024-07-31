@@ -13,9 +13,15 @@
         <property name="key" type="string"/>
     </transfer>
 
+    <transfer name="CompanyDocumentStorageCollection">
+        <property name="companyDocumentStorages" type="CompanyDocumentStorage[]" singular="companyDocumentStorage"/>
+    </transfer>
+
     <transfer name="CompanyDocumentStorageCriteria">
         <property name="companyId" type="int"/>
         <property name="localeName" type="string"/>
+        <property name="filter" type="Filter"/>
+        <property name="companyIds" type="int[]" singular="companyId"/>
     </transfer>
 
 </transfers>

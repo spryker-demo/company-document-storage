@@ -7,6 +7,7 @@
 
 namespace SprykerDemo\Zed\CompanyDocumentStorage;
 
+use Pyz\Zed\Synchronization\SynchronizationConfig;
 use Spryker\Zed\Kernel\AbstractBundleConfig;
 
 class CompanyDocumentStorageConfig extends AbstractBundleConfig
@@ -24,5 +25,15 @@ class CompanyDocumentStorageConfig extends AbstractBundleConfig
     public function getStorageCompositeKey(): string
     {
         return static::STORAGE_COMPOSITE_KEY;
+    }
+
+    /**
+     * @api
+     *
+     * @return string
+     */
+    public function getSynchronizationQueuePoolName()
+    {
+        return SynchronizationConfig::DEFAULT_SYNCHRONIZATION_POOL_NAME;
     }
 }
