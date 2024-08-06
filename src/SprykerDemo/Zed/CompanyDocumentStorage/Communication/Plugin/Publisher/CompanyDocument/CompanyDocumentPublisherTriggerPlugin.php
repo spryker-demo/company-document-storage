@@ -30,7 +30,7 @@ class CompanyDocumentPublisherTriggerPlugin extends AbstractPlugin implements Pu
      *
      * @var string
      */
-    protected const ORDER_DIRECTION_ACS = 'ASC';
+    protected const ORDER_DIRECTION_ASC = 'ASC';
 
     /**
      * {@inheritDoc}
@@ -102,6 +102,6 @@ class CompanyDocumentPublisherTriggerPlugin extends AbstractPlugin implements Pu
             ->setOffset($offset)
             ->setLimit($limit)
             ->setOrderBy(static::COLUMN_ID_FILE)
-            ->setOrderDirection(static::ORDER_DIRECTION_ACS);
+            ->setOrderDirection(static::ORDER_DIRECTION_ASC);
     }
 }

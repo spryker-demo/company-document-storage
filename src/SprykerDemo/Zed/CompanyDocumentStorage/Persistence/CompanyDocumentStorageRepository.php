@@ -151,6 +151,13 @@ class CompanyDocumentStorageRepository extends AbstractRepository implements Com
             $companyDocumentStorageQuery->limit($filterTransfer->getLimit());
         }
 
+        if ($filterTransfer->getOrderBy()) {
+            $companyDocumentStorageQuery->orderBy(
+                $filterTransfer->getOrderBy(),
+                $filterTransfer->getOrderDirection() ?? Criteria::ASC,
+            );
+        }
+
         return $companyDocumentStorageQuery;
     }
 }
