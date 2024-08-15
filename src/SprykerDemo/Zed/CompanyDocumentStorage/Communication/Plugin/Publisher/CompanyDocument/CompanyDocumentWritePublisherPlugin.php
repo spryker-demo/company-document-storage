@@ -13,6 +13,7 @@ use SprykerDemo\Shared\CompanyDocumentStorage\CompanyDocumentStorageConfig;
 
 /**
  * @method \SprykerDemo\Zed\CompanyDocumentStorage\Business\CompanyDocumentStorageFacadeInterface getFacade()
+ * @method \SprykerDemo\Zed\CompanyDocumentStorage\CompanyDocumentStorageConfig getConfig()
  */
 class CompanyDocumentWritePublisherPlugin extends AbstractPlugin implements PublisherPluginInterface
 {
@@ -28,7 +29,7 @@ class CompanyDocumentWritePublisherPlugin extends AbstractPlugin implements Publ
      */
     public function handleBulk(array $eventEntityTransfers, $eventName)
     {
-        $this->getFacade()->writeCompanyDocumentsByFileEvents($eventEntityTransfers);
+        $this->getFacade()->writeCompanyDocumentsByFileEvents($eventEntityTransfers, $eventName);
     }
 
     /**
@@ -40,10 +41,10 @@ class CompanyDocumentWritePublisherPlugin extends AbstractPlugin implements Publ
      */
     public function getSubscribedEvents(): array
     {
-        return [
+        return array_merge([
             CompanyDocumentStorageConfig::COMPANY_DOCUMENT_PUBLISH_WRITE,
             CompanyDocumentStorageConfig::ENTITY_SPY_FILE_CREATE,
             CompanyDocumentStorageConfig::ENTITY_SPY_FILE_UPDATE,
-        ];
+        ], $this->getConfig()->getFileLocalizedAttributeEventNames());
     }
 }

@@ -66,4 +66,34 @@ class CompanyDocumentStorageConfig extends AbstractSharedConfig
      * @var string
      */
     public const ENTITY_SPY_FILE_DELETE = 'Entity.spy_file.delete';
+
+    /**
+     * Specification:
+     * - This events will be used for spy_file_localized_attributes entity creation
+     *
+     * @api
+     *
+     * @var string
+     */
+    public const ENTITY_FILE_LOCALIZED_ATTRIBUTES_CREATE = 'Entity.spy_file_localized_attributes.create';
+
+    /**
+     * Specification:
+     * - This events will be used for spy_file_localized_attributes entity changes
+     *
+     * @api
+     *
+     * @var string
+     */
+    public const ENTITY_FILE_LOCALIZED_ATTRIBUTES_UPDATE = 'Entity.spy_file_localized_attributes.update';
+
+    /**
+     * Specification:
+     * - This events will be used for spy_file_localized_attributes entity deletion
+     *
+     * @api
+     *
+     * @var string
+     */
+    public const ENTITY_FILE_LOCALIZED_ATTRIBUTES_DELETE = 'Entity.spy_file_localized_attributes.delete';
 }

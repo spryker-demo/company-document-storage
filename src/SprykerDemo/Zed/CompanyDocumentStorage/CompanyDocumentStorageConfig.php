@@ -8,6 +8,7 @@
 namespace SprykerDemo\Zed\CompanyDocumentStorage;
 
 use Spryker\Zed\Kernel\AbstractBundleConfig;
+use SprykerDemo\Shared\CompanyDocumentStorage\CompanyDocumentStorageConfig as SharedCompanyDocumentStorageConfig;
 
 class CompanyDocumentStorageConfig extends AbstractBundleConfig
 {
@@ -15,6 +16,15 @@ class CompanyDocumentStorageConfig extends AbstractBundleConfig
      * @var string
      */
     protected const STORAGE_COMPOSITE_KEY = 'composite_key';
+
+    /**
+     * @var array<string>
+     */
+    protected const FILE_LOCALIZED_ATTRIBUTE_EVENT_NAMES = [
+        SharedCompanyDocumentStorageConfig::ENTITY_FILE_LOCALIZED_ATTRIBUTES_CREATE,
+        SharedCompanyDocumentStorageConfig::ENTITY_FILE_LOCALIZED_ATTRIBUTES_UPDATE,
+        SharedCompanyDocumentStorageConfig::ENTITY_FILE_LOCALIZED_ATTRIBUTES_DELETE,
+    ];
 
     /**
      * @api
@@ -34,5 +44,15 @@ class CompanyDocumentStorageConfig extends AbstractBundleConfig
     public function getSynchronizationQueuePoolName(): ?string
     {
         return null;
+    }
+
+    /**
+     * @api
+     *
+     * @return array<string>
+     */
+    public function getFileLocalizedAttributeEventNames(): array
+    {
+        return static::FILE_LOCALIZED_ATTRIBUTE_EVENT_NAMES;
     }
 }

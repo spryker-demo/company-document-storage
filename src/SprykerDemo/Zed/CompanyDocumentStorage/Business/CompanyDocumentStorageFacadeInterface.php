@@ -18,10 +18,11 @@ interface CompanyDocumentStorageFacadeInterface
      * @api
      *
      * @param array<\Generated\Shared\Transfer\EventEntityTransfer> $eventEntityTransfers
+     * @param string $eventName
      *
      * @return void
      */
-    public function writeCompanyDocumentsByFileEvents(array $eventEntityTransfers): void;
+    public function writeCompanyDocumentsByFileEvents(array $eventEntityTransfers, string $eventName): void;
 
     /**
      * Specification:

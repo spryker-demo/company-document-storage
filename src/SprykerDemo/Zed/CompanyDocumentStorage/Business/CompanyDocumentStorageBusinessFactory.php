@@ -20,6 +20,7 @@ use SprykerDemo\Zed\CompanyDocumentStorage\CompanyDocumentStorageDependencyProvi
 /**
  * @method \SprykerDemo\Zed\CompanyDocumentStorage\Persistence\CompanyDocumentStorageRepositoryInterface getRepository()
  * @method \SprykerDemo\Zed\CompanyDocumentStorage\Persistence\CompanyDocumentStorageEntityManagerInterface getEntityManager()
+ * @method \SprykerDemo\Zed\CompanyDocumentStorage\CompanyDocumentStorageConfig getConfig()
  */
 class CompanyDocumentStorageBusinessFactory extends AbstractBusinessFactory
 {
@@ -34,6 +35,7 @@ class CompanyDocumentStorageBusinessFactory extends AbstractBusinessFactory
             $this->getEntityManager(),
             $this->getCompanyDocumentFacade(),
             $this->getLocaleFacade(),
+            $this->getConfig(),
         );
     }
 

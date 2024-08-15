@@ -10,10 +10,12 @@ namespace SprykerDemo\Zed\CompanyDocumentStorage\Business\Writer;
 use Generated\Shared\Transfer\CompanyDocumentStorageDataTransfer;
 use Generated\Shared\Transfer\CompanyDocumentStorageTransfer;
 use Generated\Shared\Transfer\LocaleTransfer;
+use Orm\Zed\FileManager\Persistence\Map\SpyFileLocalizedAttributesTableMap;
 use Spryker\Zed\EventBehavior\Business\EventBehaviorFacadeInterface;
 use Spryker\Zed\Kernel\Persistence\EntityManager\TransactionTrait;
 use Spryker\Zed\Locale\Business\LocaleFacadeInterface;
 use SprykerDemo\Zed\CompanyDocument\Business\CompanyDocumentFacadeInterface;
+use SprykerDemo\Zed\CompanyDocumentStorage\CompanyDocumentStorageConfig;
 use SprykerDemo\Zed\CompanyDocumentStorage\Persistence\CompanyDocumentStorageEntityManagerInterface;
 use SprykerDemo\Zed\CompanyDocumentStorage\Persistence\CompanyDocumentStorageRepositoryInterface;
 
@@ -52,34 +54,43 @@ class CompanyDocumentStorageWriter implements CompanyDocumentStorageWriterInterf
     protected LocaleFacadeInterface $localeFacade;
 
     /**
+     * @var \SprykerDemo\Zed\CompanyDocumentStorage\CompanyDocumentStorageConfig
+     */
+    protected CompanyDocumentStorageConfig $companyDocumentStorageConfig;
+
+    /**
      * @param \Spryker\Zed\EventBehavior\Business\EventBehaviorFacadeInterface $eventBehaviorFacade
      * @param \SprykerDemo\Zed\CompanyDocumentStorage\Persistence\CompanyDocumentStorageRepositoryInterface $companyDocumentStorageRepository
      * @param \SprykerDemo\Zed\CompanyDocumentStorage\Persistence\CompanyDocumentStorageEntityManagerInterface $companyDocumentStorageEntityManager
      * @param \SprykerDemo\Zed\CompanyDocument\Business\CompanyDocumentFacadeInterface $companyDocumentFacade
      * @param \Spryker\Zed\Locale\Business\LocaleFacadeInterface $localeFacade
+     * @param \SprykerDemo\Zed\CompanyDocumentStorage\CompanyDocumentStorageConfig $companyDocumentStorageConfig
      */
     public function __construct(
         EventBehaviorFacadeInterface $eventBehaviorFacade,
         CompanyDocumentStorageRepositoryInterface $companyDocumentStorageRepository,
         CompanyDocumentStorageEntityManagerInterface $companyDocumentStorageEntityManager,
         CompanyDocumentFacadeInterface $companyDocumentFacade,
-        LocaleFacadeInterface $localeFacade
+        LocaleFacadeInterface $localeFacade,
+        CompanyDocumentStorageConfig $companyDocumentStorageConfig
     ) {
         $this->eventBehaviorFacade = $eventBehaviorFacade;
         $this->companyDocumentStorageRepository = $companyDocumentStorageRepository;
         $this->companyDocumentStorageEntityManager = $companyDocumentStorageEntityManager;
         $this->localeFacade = $localeFacade;
         $this->companyDocumentFacade = $companyDocumentFacade;
+        $this->companyDocumentStorageConfig = $companyDocumentStorageConfig;
     }
 
     /**
      * @param array<\Generated\Shared\Transfer\EventEntityTransfer> $eventEntityTransfers
+     * @param string $eventName
      *
      * @return bool
      */
-    public function writeCompanyDocumentsByFileEvents(array $eventEntityTransfers): bool
+    public function writeCompanyDocumentsByFileEvents(array $eventEntityTransfers, string $eventName): bool
     {
-        $companyDocumentIds = $this->eventBehaviorFacade->getEventTransferIds($eventEntityTransfers);
+        $companyDocumentIds = $this->getCompanyDocumentIdsByEventName($eventEntityTransfers, $eventName);
         $companyDocumentIdsGroupedByCompanyId = $this->getCompanyDocumentIdsGroupedByCompanyId($companyDocumentIds);
         $companyDocumentStorageTransfers = $this->getCompanyDocumentStorages($companyDocumentIdsGroupedByCompanyId);
 
@@ -191,5 +202,25 @@ class CompanyDocumentStorageWriter implements CompanyDocumentStorageWriterInterf
         $companyDocumentStorageTransfer->getDataOrFail()->setFileIds(array_values($companyDocumentStorageFileIds));
 
         $this->companyDocumentStorageEntityManager->saveCompanyDocumentStorage($companyDocumentStorageTransfer);
+    }
+
+    /**
+     * @param array<\Generated\Shared\Transfer\EventEntityTransfer> $eventEntityTransfers
+     * @param string $eventName
+     *
+     * @return array<int>
+     */
+    protected function getCompanyDocumentIdsByEventName(array $eventEntityTransfers, string $eventName): array
+    {
+        $fileLocalizedAttributeEventNames = $this->companyDocumentStorageConfig->getFileLocalizedAttributeEventNames();
+
+        if (in_array($eventName, $fileLocalizedAttributeEventNames)) {
+            return $this->eventBehaviorFacade->getEventTransferForeignKeys(
+                $eventEntityTransfers,
+                SpyFileLocalizedAttributesTableMap::COL_FK_FILE,
+            );
+        }
+
+        return $this->eventBehaviorFacade->getEventTransferIds($eventEntityTransfers);
     }
 }

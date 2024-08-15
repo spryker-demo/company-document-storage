@@ -11,8 +11,9 @@ interface CompanyDocumentStorageWriterInterface
 {
     /**
      * @param array<\Generated\Shared\Transfer\EventEntityTransfer> $eventEntityTransfers
+     * @param string $eventName
      *
      * @return bool
      */
-    public function writeCompanyDocumentsByFileEvents(array $eventEntityTransfers): bool;
+    public function writeCompanyDocumentsByFileEvents(array $eventEntityTransfers, string $eventName): bool;
 }

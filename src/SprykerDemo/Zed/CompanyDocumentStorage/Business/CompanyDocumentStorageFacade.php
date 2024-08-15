@@ -20,14 +20,15 @@ class CompanyDocumentStorageFacade extends AbstractFacade implements CompanyDocu
      * @api
      *
      * @param array<\Generated\Shared\Transfer\EventEntityTransfer> $eventEntityTransfers
+     * @param string $eventName
      *
      * @return void
      */
-    public function writeCompanyDocumentsByFileEvents(array $eventEntityTransfers): void
+    public function writeCompanyDocumentsByFileEvents(array $eventEntityTransfers, string $eventName): void
     {
         $this->getFactory()
             ->createCompanyDocumentStorageWriter()
-            ->writeCompanyDocumentsByFileEvents($eventEntityTransfers);
+            ->writeCompanyDocumentsByFileEvents($eventEntityTransfers, $eventName);
     }
 
     /**
