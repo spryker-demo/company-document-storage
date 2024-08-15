@@ -10,7 +10,6 @@ namespace SprykerDemo\Zed\CompanyDocumentStorage\Business\Writer;
 use Generated\Shared\Transfer\CompanyDocumentStorageDataTransfer;
 use Generated\Shared\Transfer\CompanyDocumentStorageTransfer;
 use Generated\Shared\Transfer\LocaleTransfer;
-use Orm\Zed\FileManager\Persistence\Map\SpyFileLocalizedAttributesTableMap;
 use Spryker\Zed\EventBehavior\Business\EventBehaviorFacadeInterface;
 use Spryker\Zed\Kernel\Persistence\EntityManager\TransactionTrait;
 use Spryker\Zed\Locale\Business\LocaleFacadeInterface;
@@ -27,6 +26,13 @@ class CompanyDocumentStorageWriter implements CompanyDocumentStorageWriterInterf
      * @var string
      */
     protected const KEY_DELIMITER = '_';
+
+    /**
+     * @uses \Orm\Zed\FileManager\Persistence\Map\SpyFileLocalizedAttributesTableMap::COL_FK_FILE
+     *
+     * @var string
+     */
+    protected const COLUMN_FILE_LOCALIZED_ATTRIBUTES_FK_FILE = 'spy_file_localized_attributes.fk_file';
 
     /**
      * @var \Spryker\Zed\EventBehavior\Business\EventBehaviorFacadeInterface
@@ -217,7 +223,7 @@ class CompanyDocumentStorageWriter implements CompanyDocumentStorageWriterInterf
         if (in_array($eventName, $fileLocalizedAttributeEventNames)) {
             return $this->eventBehaviorFacade->getEventTransferForeignKeys(
                 $eventEntityTransfers,
-                SpyFileLocalizedAttributesTableMap::COL_FK_FILE,
+                static::COLUMN_FILE_LOCALIZED_ATTRIBUTES_FK_FILE,
             );
         }
 
