@@ -41,10 +41,13 @@ class CompanyDocumentWritePublisherPlugin extends AbstractPlugin implements Publ
      */
     public function getSubscribedEvents(): array
     {
-        return array_merge([
+        return [
             CompanyDocumentStorageConfig::COMPANY_DOCUMENT_PUBLISH_WRITE,
             CompanyDocumentStorageConfig::ENTITY_SPY_FILE_CREATE,
             CompanyDocumentStorageConfig::ENTITY_SPY_FILE_UPDATE,
-        ], $this->getConfig()->getFileLocalizedAttributeEventNames());
+            CompanyDocumentStorageConfig::ENTITY_FILE_LOCALIZED_ATTRIBUTES_CREATE,
+            CompanyDocumentStorageConfig::ENTITY_FILE_LOCALIZED_ATTRIBUTES_UPDATE,
+            CompanyDocumentStorageConfig::ENTITY_FILE_LOCALIZED_ATTRIBUTES_DELETE,
+        ];
     }
 }
