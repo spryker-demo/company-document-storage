@@ -4,7 +4,7 @@
     "description": "CompanyDocumentStorage module",
     "license": "proprietary",
     "require": {
-        "php": ">=8.0",
+        "php": ">=8.2",
         "spryker-demo/company-document": "^1.0.0",
         "spryker-demo/url-builder": "^1.0.0",
         "spryker/company": "^1.5.0",
